@@ -3,9 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Госуслуги - Верификация ресурса</title>
+    <title>Госуслуги - Реестр страниц</title>
     <style>
-        /* Стили идентичны предыдущим файлам */
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f0f4f8; color: #1f2937; line-height: 1.5; padding-top: 64px; }
         a { text-decoration: none; color: #0050b2; }
@@ -50,10 +49,12 @@
         .status-icon.success { color: #059669; }
         .status-icon.error { color: #dc2626; }
         .status-icon { width: 24px; height: 24px; flex-shrink: 0; }
+        
         .info-list { display: flex; flex-direction: column; gap: 16px; font-size: 15px; color: #374151; }
         .info-row span { color: #6b7280; margin-right: 4px; }
         .info-row strong { font-weight: 600; color: #111827; }
         .info-row a { color: #2563eb; word-break: break-all; }
+        
         .legal-text { margin-top: 30px; font-size: 14px; color: #4b5563; line-height: 1.6; display: flex; flex-direction: column; gap: 10px; }
         .error-message { color: #dc2626; font-size: 16px; margin-top: 10px; }
 
@@ -115,7 +116,8 @@
     <section class="hero-section">
         <div class="hero-content">
             <div class="hero-text">
-                <h1>Верификация ресурса</h1>
+                <!-- Возвращен правильный заголовок -->
+                <h1>Перечень зарегистрированных персональных страниц и каналов</h1>
                 <p>Просмотр информации о зарегистрированном ресурсе по его номеру.</p>
             </div>
             <div class="hero-image"><img src="https://gu-st.ru/landings-st/assets/svg/snet/banner.svg" alt="Иллюстрация"></div>
@@ -129,7 +131,6 @@
     </section>
 
     <script>
-        // Меню
         document.addEventListener('DOMContentLoaded', () => {
             const wrapper = document.getElementById('dropdownWrapper');
             const btn = document.getElementById('dropdownBtn');
@@ -159,8 +160,9 @@
             try {
                 const response = await fetch('records.txt');
                 if (!response.ok) throw new Error('Файл не найден');
+                
                 const text = await response.text();
-                const lines = text.split('\n').filter(line => line.trim() !== '');
+                const lines = text.split('\n').map(line => line.trim()).filter(line => line !== '');
                 let found = null;
 
                 for (const line of lines) {
@@ -194,6 +196,7 @@
                         </div>
                     `;
                 } else {
+                    // Оформление ошибки точь-в-точь как на вашем скриншоте
                     container.innerHTML = `
                         <div class="status-header">
                             <svg class="status-icon error" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
@@ -206,9 +209,9 @@
                 container.innerHTML = `
                     <div class="status-header">
                         <svg class="status-icon error" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                        Ошибка
+                        Ошибка загрузки
                     </div>
-                    <p class="error-message">Не удалось загрузить базу данных. Убедитесь, что файл records.txt находится в той же папке.</p>
+                    <p class="error-message">Не удалось загрузить файл records.txt с сервера.</p>
                 `;
             }
         });
