@@ -5,13 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Госуслуги - Проверка ссылки</title>
     <style>
-        /* Базовые настройки */
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
+        /* --- БАЗОВЫЕ НАСТРОЙКИ --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
             background-color: #f0f4f8;
@@ -19,8 +14,10 @@
             line-height: 1.5;
             padding-top: 64px;
         }
+        a { text-decoration: none; color: #0050b2; }
+        a:hover { text-decoration: underline; }
 
-        /* --- ШАПКА САЙТА --- */
+        /* --- ШАПКА --- */
         header {
             background-color: #ffffff;
             border-bottom: 1px solid #e5e7eb;
@@ -36,435 +33,102 @@
             width: 100%;
             z-index: 1000;
         }
-
-        .header-left {
-            display: flex;
-            align-items: center;
-            gap: 30px;
-            height: 100%;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            text-decoration: none;
-        }
-
-        .logo svg {
-            height: 24px;
-            width: auto;
-            display: block;
-        }
-
-        /* Меню Гражданам */
-        .dropdown-wrapper {
-            position: relative;
-            height: 100%;
-            display: flex;
-            align-items: center;
-        }
-
+        .header-left, .header-right { display: flex; align-items: center; }
+        .header-left { gap: 30px; height: 100%; }
+        .logo svg { height: 24px; width: auto; display: block; }
+        
+        .dropdown-wrapper { position: relative; height: 100%; display: flex; align-items: center; }
         .dropdown-btn {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            color: #0050b2;
-            cursor: pointer;
-            font-weight: 500;
-            background: none;
-            border: none;
-            font-family: inherit;
-            font-size: inherit;
-            padding: 0;
+            display: flex; align-items: center; gap: 6px;
+            color: #0050b2; cursor: pointer; font-weight: 500;
+            background: none; border: none; font-family: inherit; font-size: inherit;
             transition: color 0.2s;
         }
-
-        .dropdown-btn:hover {
-            color: #003b8a;
-        }
-
-        .dropdown-btn svg {
-            width: 12px;
-            height: 12px;
-            fill: currentColor;
-            transition: transform 0.3s ease;
-        }
-
-        .dropdown-wrapper.active .dropdown-btn svg {
-            transform: rotate(180deg);
-        }
+        .dropdown-btn:hover { color: #003b8a; }
+        .dropdown-btn svg { width: 12px; height: 12px; fill: currentColor; transition: transform 0.3s ease; }
+        .dropdown-wrapper.active .dropdown-btn svg { transform: rotate(180deg); }
 
         .dropdown-menu {
-            position: absolute;
-            top: 100%;
-            left: -20px;
-            background-color: #ffffff;
-            border: 1px solid #e5e7eb;
-            border-radius: 0 0 12px 12px;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-            width: 280px;
-            padding: 24px;
-            display: none;
-            flex-direction: column;
-            gap: 16px;
+            position: absolute; top: 100%; left: -20px;
+            background: #fff; border: 1px solid #e5e7eb; border-radius: 0 0 12px 12px;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+            width: 280px; padding: 24px;
+            display: none; flex-direction: column; gap: 16px;
         }
+        .dropdown-wrapper.active .dropdown-menu { display: flex; animation: fadeIn 0.2s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
 
-        .dropdown-wrapper.active .dropdown-menu {
-            display: flex;
-            animation: fadeIn 0.2s ease;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-5px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .dropdown-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-weight: 700;
-            color: #111827;
-            font-size: 16px;
-            margin-bottom: 4px;
-        }
-
-        .close-menu-btn {
-            background: none;
-            border: none;
-            cursor: pointer;
-            color: #0050b2;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 4px;
-            transition: color 0.2s;
-        }
-
-        .close-menu-btn:hover {
-            color: #003b8a;
-        }
-
-        .close-menu-btn svg {
-            width: 16px;
-            height: 16px;
-            stroke: currentColor;
-            stroke-width: 2;
-            fill: none;
-        }
-
-        .dropdown-menu a {
-            color: #0050b2;
-            text-decoration: none;
-            font-size: 15px;
-            font-weight: 500;
-            transition: color 0.2s;
-        }
-
-        .dropdown-menu a:hover {
-            color: #003b8a;
-            text-decoration: underline;
-        }
-
-        /* Правая часть шапки */
-        .header-right {
-            display: flex;
-            align-items: center;
-            gap: 28px;
-        }
-
-        .nav-menu {
-            display: flex;
-            gap: 28px;
-        }
-
-        .nav-menu a {
-            color: #0050b2;
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.2s;
-        }
-
-        .nav-menu a:hover {
-            color: #003b8a;
-        }
-
-        .search-btn {
-            background: none;
-            border: none;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 4px;
-            color: #0050b2;
-            transition: color 0.2s;
-        }
-
-        .search-btn:hover {
-            color: #003b8a;
-        }
-
-        .search-btn svg {
-            width: 20px;
-            height: 20px;
-            stroke: currentColor;
-            stroke-width: 2;
-            fill: none;
-        }
-
-        .login-btn {
-            background-color: #ebf3fc;
-            color: #0050b2;
-            border: none;
-            border-radius: 8px;
-            padding: 8px 20px;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background-color 0.2s;
-            text-decoration: none;
-            display: inline-block;
-        }
-
-        .login-btn:hover {
-            background-color: #dbe9fb;
-        }
-
-        /* --- ОСТАЛЬНАЯ ЧАСТЬ СТРАНИЦЫ --- */
-        .hero-section {
-            background: linear-gradient(135deg, #fcebc5 0%, #e0d4f5 100%);
-            padding: 60px 20px;
-            display: flex;
-            justify-content: center;
-        }
-
-        .hero-content {
-            max-width: 1000px;
-            width: 100%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 40px;
-        }
-
-        .hero-text {
-            max-width: 600px;
-        }
-
-        .hero-text h1 {
-            font-size: 36px;
-            line-height: 1.2;
-            font-weight: 700;
-            margin-bottom: 20px;
-            color: #111827;
-        }
-
-        .hero-text p {
-            font-size: 16px;
-            color: #374151;
-        }
-
-        .hero-image img {
-            width: 100%;
-            max-width: 350px;
-            height: auto;
-            display: block;
-        }
-
-        .result-section {
-            padding: 40px 20px 80px 20px;
-            display: flex;
-            justify-content: center;
-            background-color: #eaf2fb;
-            min-height: 400px;
-        }
-
-        .result-card {
-            background-color: #ffffff;
-            border-radius: 12px;
-            padding: 40px;
-            width: 100%;
-            max-width: 1000px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-        }
-
-        /* --- БЛОК ПРОВЕРКИ --- */
-        .check-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 24px;
-            font-weight: 700;
-            font-size: 20px;
-            color: #111827;
-        }
-
-        .check-header svg {
-            color: #0050b2;
-            width: 24px;
-            height: 24px;
-        }
-
-        .search-form {
-            display: flex;
-            gap: 12px;
-            margin-bottom: 30px;
-            flex-wrap: wrap;
-        }
-
-        .search-input {
-            flex: 1;
-            min-width: 250px;
-            padding: 14px 16px;
-            border: 1px solid #d1d5db;
-            border-radius: 8px;
-            font-size: 16px;
-            color: #111827;
-            outline: none;
-            transition: border-color 0.2s, box-shadow 0.2s;
-        }
-
-        .search-input:focus {
-            border-color: #0050b2;
-            box-shadow: 0 0 0 3px rgba(0, 80, 178, 0.1);
-        }
-
-        .search-submit-btn {
-            background-color: #0050b2;
-            color: #ffffff;
-            border: none;
-            border-radius: 8px;
-            padding: 14px 28px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background-color 0.2s;
-            white-space: nowrap;
-        }
-
-        .search-submit-btn:hover {
-            background-color: #003b8a;
-        }
-
-        /* Контейнер для результата проверки (скрыт по умолчанию) */
-        .result-display {
-            display: none;
-            padding-top: 20px;
-            border-top: 1px solid #e5e7eb;
-        }
-
-        .result-display.visible {
-            display: block;
-            animation: fadeIn 0.3s ease;
-        }
-
-        /* Статус "Найдено" */
-        .status-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 24px;
-            font-weight: 700;
-            font-size: 18px;
-            color: #111827;
-        }
-
-        .status-icon.success {
-            color: #059669;
-        }
-
-        .status-icon.error {
-            color: #dc2626;
-        }
-
-        .status-icon {
-            width: 24px;
-            height: 24px;
-            flex-shrink: 0;
-        }
-
-        .info-list {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-            font-size: 15px;
-            color: #374151;
-        }
-
-        .info-row span {
-            color: #6b7280;
-            margin-right: 4px;
-        }
-
-        .info-row a {
-            color: #2563eb;
-            text-decoration: none;
-            word-break: break-all;
-        }
-
-        .info-row a:hover {
-            text-decoration: underline;
-        }
-
-        .legal-text {
-            margin-top: 30px;
-            font-size: 14px;
-            color: #4b5563;
-            line-height: 1.6;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .error-message {
-            color: #dc2626;
-            font-size: 16px;
-            margin-top: 10px;
-        }
-
-        /* Адаптивность */
-        @media (max-width: 1024px) {
-            header {
-                padding: 0 20px;
-            }
-            .nav-menu {
-                gap: 15px;
-            }
-        }
+        .dropdown-header { display: flex; justify-content: space-between; align-items: center; font-weight: 700; color: #111827; font-size: 16px; margin-bottom: 4px; }
+        .close-menu-btn { background: none; border: none; cursor: pointer; color: #0050b2; padding: 4px; display: flex; }
+        .close-menu-btn svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2; fill: none; }
         
+        .header-right { gap: 28px; }
+        .nav-menu { display: flex; gap: 28px; }
+        .nav-menu a { color: #0050b2; font-weight: 500; transition: color 0.2s; }
+        .nav-menu a:hover { color: #003b8a; }
+        
+        .search-btn { background: none; border: none; cursor: pointer; padding: 4px; color: #0050b2; display: flex; }
+        .search-btn svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2; fill: none; }
+        
+        .login-btn { background-color: #ebf3fc; color: #0050b2; border: none; border-radius: 8px; padding: 8px 20px; font-size: 15px; font-weight: 600; transition: background-color 0.2s; display: inline-block; }
+        .login-btn:hover { background-color: #dbe9fb; }
+
+        /* --- ОСНОВНОЙ КОНТЕНТ --- */
+        .hero-section { background: linear-gradient(135deg, #fcebc5 0%, #e0d4f5 100%); padding: 60px 20px; display: flex; justify-content: center; }
+        .hero-content { max-width: 1000px; width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 40px; }
+        .hero-text { max-width: 600px; }
+        .hero-text h1 { font-size: 36px; line-height: 1.2; font-weight: 700; margin-bottom: 20px; color: #111827; }
+        .hero-text p { font-size: 16px; color: #374151; }
+        .hero-image img { width: 100%; max-width: 350px; height: auto; display: block; }
+
+        .result-section { padding: 40px 20px 80px; display: flex; justify-content: center; background-color: #eaf2fb; min-height: 400px; }
+        .result-card { background: #fff; border-radius: 12px; padding: 40px; width: 100%; max-width: 1000px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+
+        .check-header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; font-weight: 700; font-size: 20px; color: #111827; }
+        .check-header svg { color: #0050b2; width: 24px; height: 24px; }
+
+        .search-form { display: flex; gap: 12px; margin-bottom: 30px; flex-wrap: wrap; }
+        .search-input { flex: 1; min-width: 250px; padding: 14px 16px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 16px; color: #111827; outline: none; transition: all 0.2s; }
+        .search-input:focus { border-color: #0050b2; box-shadow: 0 0 0 3px rgba(0,80,178,0.1); }
+        .search-submit-btn { background-color: #0050b2; color: #fff; border: none; border-radius: 8px; padding: 14px 28px; font-size: 16px; font-weight: 600; cursor: pointer; transition: background 0.2s; white-space: nowrap; }
+        .search-submit-btn:hover { background-color: #003b8a; }
+
+        .result-display { display: none; padding-top: 20px; border-top: 1px solid #e5e7eb; }
+        .result-display.visible { display: block; animation: fadeIn 0.3s ease; }
+
+        .status-header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; font-weight: 700; font-size: 18px; }
+        .status-icon.success { color: #059669; }
+        .status-icon.error { color: #dc2626; }
+        .status-icon { width: 24px; height: 24px; flex-shrink: 0; }
+
+        .info-list { display: flex; flex-direction: column; gap: 16px; font-size: 15px; color: #374151; }
+        .info-row span { color: #6b7280; margin-right: 4px; }
+        .info-row strong { font-weight: 600; color: #111827; }
+        .info-row a { color: #2563eb; word-break: break-all; }
+
+        .legal-text { margin-top: 30px; font-size: 14px; color: #4b5563; line-height: 1.6; display: flex; flex-direction: column; gap: 10px; }
+        .error-message { color: #dc2626; font-size: 16px; margin-top: 10px; }
+
+        /* --- АДАПТИВНОСТЬ --- */
+        @media (max-width: 1024px) { header { padding: 0 20px; } .nav-menu { gap: 15px; } }
         @media (max-width: 768px) {
-            .nav-menu, .dropdown-wrapper {
-                display: none;
-            }
-            .hero-content {
-                flex-direction: column;
-                text-align: left;
-            }
-            .hero-text h1 {
-                font-size: 28px;
-            }
-            .hero-image {
-                display: none;
-            }
-            .result-card {
-                padding: 20px;
-            }
-            .search-form {
-                flex-direction: column;
-            }
-            .search-submit-btn {
-                width: 100%;
-            }
+            .nav-menu, .dropdown-wrapper { display: none; }
+            .hero-content { flex-direction: column; text-align: left; }
+            .hero-text h1 { font-size: 28px; }
+            .hero-image { display: none; }
+            .result-card { padding: 20px; }
+            .search-form { flex-direction: column; }
+            .search-submit-btn { width: 100%; }
+            header { padding: 0 15px; }
+            .header-right { gap: 15px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- ШАПКА -->
     <header>
         <div class="header-left">
-            <a href="https://www.gosuslugi.ru/" target="_blank" class="logo">
+            <a href="index.html" class="logo">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 124 22" fill="none">
                     <path d="M71.7498 16.3847H68.3078C68.1927 16.3847 68.109 16.273 68.1404 16.1613C68.7158 14.2027 69.3156 11.9857 69.7306 9.52792C70.1561 6.98627 70.3793 4.64363 70.4734 2.55235C70.4769 2.45809 70.5536 2.38477 70.6478 2.38477H80.8769C80.9733 2.38477 81.0514 2.46293 81.0514 2.55934V16.2102C81.0514 16.3066 80.9733 16.3847 80.8769 16.3847H77.5253C77.4288 16.3847 77.3507 16.3066 77.3507 16.2102V5.66657H73.9862C73.8625 7.22257 73.654 8.89451 73.3121 10.659C72.9146 12.7259 72.4438 14.6007 71.9137 16.266C71.8928 16.3359 71.823 16.3847 71.7498 16.3847Z" fill="#EE2F53"/>
                     <path d="M0 2.55934C0 2.46293 0.0781548 2.38477 0.174564 2.38477H10.0567C10.1801 2.38477 10.2636 2.5119 10.2157 2.62682L8.9919 5.55996C8.95958 5.63743 8.88566 5.67268 8.81548 5.6657C8.80973 5.66628 8.8039 5.66657 8.798 5.66657H3.70075V16.2102C3.70075 16.3066 3.62259 16.3847 3.52618 16.3847H0.174564C0.0781548 16.3847 0 16.3066 0 16.2102V2.55934Z" fill="#0066B3"/>
@@ -477,31 +141,19 @@
                     <path d="M123.41 2.38477H120.061C119.963 2.38477 119.886 2.46141 119.886 2.55896V13.1075C119.16 13.3095 118.435 13.407 117.618 13.407C115.587 13.407 114.998 12.8357 114.921 10.4529V2.55896C114.921 2.46141 114.844 2.38477 114.746 2.38477H111.397C111.299 2.38477 111.222 2.46141 111.222 2.55896V2.57986C111.222 2.57986 111.222 10.5191 111.226 10.5295C111.306 15.013 112.932 16.7688 116.948 16.7688C119.293 16.7688 121.91 16.1731 123.463 15.5809C123.536 15.5565 123.581 15.4868 123.581 15.4102V2.57986V2.55896C123.585 2.46141 123.508 2.38477 123.41 2.38477Z" fill="#EE2F53"/>
                 </svg>
             </a>
-
             <div class="dropdown-wrapper" id="dropdownWrapper">
                 <button class="dropdown-btn" id="dropdownBtn">
                     Гражданам
-                    <svg viewBox="0 0 10 6" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M0.5 0.5L5 5L9.5 0.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                    </svg>
+                    <svg viewBox="0 0 10 6" xmlns="http://www.w3.org/2000/svg"><path d="M0.5 0.5L5 5L9.5 0.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
                 </button>
-                
                 <div class="dropdown-menu">
-                    <div class="dropdown-header">
-                        Гражданам
-                        <button class="close-menu-btn" id="closeMenuBtn" aria-label="Закрыть меню">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                        </button>
-                    </div>
+                    <div class="dropdown-header">Гражданам <button class="close-menu-btn" id="closeMenuBtn"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/></svg></button></div>
                     <a href="https://www.gosuslugi.ru/category/foreigners" target="_blank">Иностранцам</a>
                     <a href="https://www.gosuslugi.ru/category/business" target="_blank">Предпринимателям</a>
                     <a href="https://www.gosuslugi.ru/category/organizations" target="_blank">Организациям</a>
                 </div>
             </div>
         </div>
-
         <div class="header-right">
             <nav class="nav-menu">
                 <a href="https://www.gosuslugi.ru/category/all" target="_blank">Услуги</a>
@@ -510,141 +162,80 @@
                 <a href="https://www.gosuslugi.ru/payments" target="_blank">Платежи</a>
                 <a href="https://www.gosuslugi.ru/help" target="_blank">Помощь</a>
             </nav>
-
-            <a href="https://www.gosuslugi.ru/search" target="_blank" class="search-btn" aria-label="Поиск">
-                <svg viewBox="0 0 24 24">
-                    <circle cx="11" cy="11" r="7"></circle>
-                    <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
-                </svg>
-            </a>
-
-            <a href="https://esia.gosuslugi.ru/login/" target="_blank" class="login-btn">
-                Войти
-            </a>
+            <a href="https://www.gosuslugi.ru/search" target="_blank" class="search-btn"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></a>
+            <a href="https://esia.gosuslugi.ru/login/" target="_blank" class="login-btn">Войти</a>
         </div>
     </header>
 
-    <!-- Баннер -->
     <section class="hero-section">
         <div class="hero-content">
             <div class="hero-text">
                 <h1>Перечень зарегистрированных персональных страниц и каналов</h1>
                 <p>Как проверить, включён ли ресурс в перечень Роскомнадзора,<br>и зарегистрировать персональную страницу или канал</p>
             </div>
-            <div class="hero-image">
-                <img src="https://gu-st.ru/landings-st/assets/svg/snet/banner.svg" alt="Иллюстрация документа с галочкой">
-            </div>
+            <div class="hero-image"><img src="https://gu-st.ru/landings-st/assets/svg/snet/banner.svg" alt="Иллюстрация"></div>
         </div>
     </section>
 
-    <!-- Блок проверки -->
     <section class="result-section">
         <div class="result-card">
-            
             <div class="check-header">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                </svg>
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                 Проверка по ссылке
             </div>
 
-            <!-- Форма ввода (пустая по умолчанию) -->
             <form class="search-form" id="checkForm">
                 <input type="url" id="resourceInput" class="search-input" placeholder="Вставьте ссылку на страницу или канал" required>
                 <button type="submit" class="search-submit-btn">Проверить</button>
             </form>
 
-            <!-- Результат проверки (появляется после нажатия) -->
             <div class="result-display" id="resultDisplay">
-                
-                <!-- Блок успешного результата -->
                 <div id="successBlock" style="display: none;">
                     <div class="status-header">
-                        <svg class="status-icon success" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
+                        <svg class="status-icon success" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                         Ресурс включён в перечень Роскомнадзора
                     </div>
-
                     <div class="info-list">
-                        <div class="info-row">
-                            <span>Ссылка на ресурс:</span> 
-                            <a href="#" id="resLink" target="_blank"></a>
-                        </div>
-                        <div class="info-row">
-                            <span>Название ресурса:</span> 
-                            <strong id="resName"></strong>
-                        </div>
-                        <div class="info-row">
-                            <span>Социальная сеть:</span> 
-                            <strong id="resSocial"></strong>
-                        </div>
+                        <div class="info-row"><span>Ссылка на ресурс:</span> <a href="#" id="resLink" target="_blank"></a></div>
+                        <div class="info-row"><span>Название ресурса:</span> <strong id="resName"></strong></div>
+                        <div class="info-row"><span>Социальная сеть:</span> <strong id="resSocial"></strong></div>
                     </div>
-
                     <div class="legal-text">
                         <p>Его владелец может размещать информацию о сборе пожертвований на свою деятельность и рекламу по заявкам рекламодателей.</p>
                         <p>Другие каналы и пользователи могут делать репосты публикаций этого ресурса.</p>
                     </div>
                 </div>
-
-                <!-- Блок ошибки -->
                 <div id="errorBlock" style="display: none;">
                     <div class="status-header">
-                        <svg class="status-icon error" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
-                        Ресурс не найден в перечне
+                        <svg class="status-icon error" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        Ресурс не найден
                     </div>
-                    <p class="error-message" id="errorText">Проверьте правильность введенной ссылки или попробуйте позже.</p>
+                    <p class="error-message" id="errorText"></p>
                 </div>
-
             </div>
-
         </div>
     </section>
 
-    <!-- Скрипты -->
     <script>
-        // 1. Логика меню "Гражданам"
+        // Меню
         document.addEventListener('DOMContentLoaded', () => {
             const wrapper = document.getElementById('dropdownWrapper');
             const btn = document.getElementById('dropdownBtn');
             const closeBtn = document.getElementById('closeMenuBtn');
-
-            btn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                wrapper.classList.toggle('active');
-            });
-
-            closeBtn.addEventListener('click', () => {
-                wrapper.classList.remove('active');
-            });
-
-            document.addEventListener('click', (e) => {
-                if (!wrapper.contains(e.target)) {
-                    wrapper.classList.remove('active');
-                }
-            });
+            btn.addEventListener('click', (e) => { e.stopPropagation(); wrapper.classList.toggle('active'); });
+            closeBtn.addEventListener('click', () => { wrapper.classList.remove('active'); });
+            document.addEventListener('click', (e) => { if (!wrapper.contains(e.target)) wrapper.classList.remove('active'); });
         });
 
-        // 2. Логика проверки по файлу records.txt
+        // Поиск
         document.getElementById('checkForm').addEventListener('submit', async function(e) {
             e.preventDefault();
-            
             const inputUrl = document.getElementById('resourceInput').value.trim();
             if (!inputUrl) return;
 
-            // Нормализация введенной ссылки (убираем протокол, www, слэш в конце)
-            const normalizeUrl = (url) => {
-                return url.toLowerCase()
-                    .replace(/^https?:\/\//, '')
-                    .replace(/^www\./, '')
-                    .replace(/\/$/, '');
-            };
+            const normalize = (url) => url.toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/$/, '');
+            const userUrlNorm = normalize(inputUrl);
 
-            const userUrlNorm = normalizeUrl(inputUrl);
-
-            // Показываем контейнер результата
             const resultDisplay = document.getElementById('resultDisplay');
             const successBlock = document.getElementById('successBlock');
             const errorBlock = document.getElementById('errorBlock');
@@ -654,51 +245,35 @@
             errorBlock.style.display = 'none';
 
             try {
-                // Загружаем файл records.txt
                 const response = await fetch('records.txt');
                 if (!response.ok) throw new Error('Файл не найден');
-                
                 const text = await response.text();
-                
-                // Парсим файл. Формат: Ссылка|Название|Соцсеть
                 const lines = text.split('\n').filter(line => line.trim() !== '');
-                let foundRecord = null;
+                let found = null;
 
                 for (const line of lines) {
                     const parts = line.split('|');
-                    if (parts.length >= 3) {
-                        const dbUrl = parts[0].trim();
-                        const dbName = parts[1].trim();
-                        const dbSocial = parts[2].trim();
-
-                        if (normalizeUrl(dbUrl) === userUrlNorm) {
-                            foundRecord = { url: dbUrl, name: dbName, social: dbSocial };
-                            break;
-                        }
+                    if (parts.length >= 3 && normalize(parts[0].trim()) === userUrlNorm) {
+                        found = { url: parts[0].trim(), name: parts[1].trim(), social: parts[2].trim() };
+                        break;
                     }
                 }
 
-                if (foundRecord) {
-                    // Заполняем данные успешного блока
-                    document.getElementById('resLink').textContent = foundRecord.url;
-                    document.getElementById('resLink').href = foundRecord.url;
-                    document.getElementById('resName').textContent = foundRecord.name;
-                    document.getElementById('resSocial').textContent = foundRecord.social;
-                    
+                if (found) {
+                    document.getElementById('resLink').textContent = found.url;
+                    document.getElementById('resLink').href = found.url;
+                    document.getElementById('resName').textContent = found.name;
+                    document.getElementById('resSocial').textContent = found.social;
                     successBlock.style.display = 'block';
                 } else {
-                    // Показываем ошибку
-                    document.getElementById('errorText').textContent = 'Данный ресурс не найден в базе Роскомнадзора. Проверьте ссылку.';
+                    document.getElementById('errorText').textContent = 'Данный ресурс не найден в базе Роскомнадзора.';
                     errorBlock.style.display = 'block';
                 }
-
-            } catch (error) {
-                console.error('Ошибка при чтении файла:', error);
-                document.getElementById('errorText').textContent = 'Не удалось загрузить базу данных. Убедитесь, что файл records.txt находится в той же папке.';
+            } catch (err) {
+                document.getElementById('errorText').textContent = 'Ошибка загрузки базы данных.';
                 errorBlock.style.display = 'block';
             }
         });
     </script>
-
 </body>
 </html>
