@@ -5,111 +5,65 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Госуслуги - Проверка ссылки</title>
     <style>
-        /* --- БАЗОВЫЕ НАСТРОЙКИ --- */
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            background-color: #f0f4f8;
-            color: #1f2937;
-            line-height: 1.5;
-            padding-top: 64px;
-        }
+        body { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f0f4f8; color: #1f2937; line-height: 1.5; padding-top: 64px; }
         a { text-decoration: none; color: #0050b2; }
         a:hover { text-decoration: underline; }
 
         /* --- ШАПКА --- */
-        header {
-            background-color: #ffffff;
-            border-bottom: 1px solid #e5e7eb;
-            height: 64px;
-            padding: 0 40px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 15px;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 1000;
-        }
+        header { background-color: #ffffff; border-bottom: 1px solid #e5e7eb; height: 64px; padding: 0 40px; display: flex; align-items: center; justify-content: space-between; font-size: 15px; position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; }
         .header-left, .header-right { display: flex; align-items: center; }
         .header-left { gap: 30px; height: 100%; }
         .logo svg { height: 24px; width: auto; display: block; }
-        
         .dropdown-wrapper { position: relative; height: 100%; display: flex; align-items: center; }
-        .dropdown-btn {
-            display: flex; align-items: center; gap: 6px;
-            color: #0050b2; cursor: pointer; font-weight: 500;
-            background: none; border: none; font-family: inherit; font-size: inherit;
-            transition: color 0.2s;
-        }
+        .dropdown-btn { display: flex; align-items: center; gap: 6px; color: #0050b2; cursor: pointer; font-weight: 500; background: none; border: none; font-family: inherit; font-size: inherit; transition: color 0.2s; }
         .dropdown-btn:hover { color: #003b8a; }
         .dropdown-btn svg { width: 12px; height: 12px; fill: currentColor; transition: transform 0.3s ease; }
         .dropdown-wrapper.active .dropdown-btn svg { transform: rotate(180deg); }
-
-        .dropdown-menu {
-            position: absolute; top: 100%; left: -20px;
-            background: #fff; border: 1px solid #e5e7eb; border-radius: 0 0 12px 12px;
-            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
-            width: 280px; padding: 24px;
-            display: none; flex-direction: column; gap: 16px;
-        }
+        .dropdown-menu { position: absolute; top: 100%; left: -20px; background: #fff; border: 1px solid #e5e7eb; border-radius: 0 0 12px 12px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); width: 280px; padding: 24px; display: none; flex-direction: column; gap: 16px; }
         .dropdown-wrapper.active .dropdown-menu { display: flex; animation: fadeIn 0.2s ease; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
-
         .dropdown-header { display: flex; justify-content: space-between; align-items: center; font-weight: 700; color: #111827; font-size: 16px; margin-bottom: 4px; }
         .close-menu-btn { background: none; border: none; cursor: pointer; color: #0050b2; padding: 4px; display: flex; }
         .close-menu-btn svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2; fill: none; }
-        
         .header-right { gap: 28px; }
         .nav-menu { display: flex; gap: 28px; }
         .nav-menu a { color: #0050b2; font-weight: 500; transition: color 0.2s; }
         .nav-menu a:hover { color: #003b8a; }
-        
         .search-btn { background: none; border: none; cursor: pointer; padding: 4px; color: #0050b2; display: flex; }
         .search-btn svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2; fill: none; }
-        
         .login-btn { background-color: #ebf3fc; color: #0050b2; border: none; border-radius: 8px; padding: 8px 20px; font-size: 15px; font-weight: 600; transition: background-color 0.2s; display: inline-block; }
         .login-btn:hover { background-color: #dbe9fb; }
 
-        /* --- ОСНОВНОЙ КОНТЕНТ --- */
+        /* --- КОНТЕНТ --- */
         .hero-section { background: linear-gradient(135deg, #fcebc5 0%, #e0d4f5 100%); padding: 60px 20px; display: flex; justify-content: center; }
         .hero-content { max-width: 1000px; width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 40px; }
         .hero-text { max-width: 600px; }
         .hero-text h1 { font-size: 36px; line-height: 1.2; font-weight: 700; margin-bottom: 20px; color: #111827; }
         .hero-text p { font-size: 16px; color: #374151; }
         .hero-image img { width: 100%; max-width: 350px; height: auto; display: block; }
-
         .result-section { padding: 40px 20px 80px; display: flex; justify-content: center; background-color: #eaf2fb; min-height: 400px; }
         .result-card { background: #fff; border-radius: 12px; padding: 40px; width: 100%; max-width: 1000px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
-
         .check-header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; font-weight: 700; font-size: 20px; color: #111827; }
         .check-header svg { color: #0050b2; width: 24px; height: 24px; }
-
         .search-form { display: flex; gap: 12px; margin-bottom: 30px; flex-wrap: wrap; }
         .search-input { flex: 1; min-width: 250px; padding: 14px 16px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 16px; color: #111827; outline: none; transition: all 0.2s; }
         .search-input:focus { border-color: #0050b2; box-shadow: 0 0 0 3px rgba(0,80,178,0.1); }
         .search-submit-btn { background-color: #0050b2; color: #fff; border: none; border-radius: 8px; padding: 14px 28px; font-size: 16px; font-weight: 600; cursor: pointer; transition: background 0.2s; white-space: nowrap; }
         .search-submit-btn:hover { background-color: #003b8a; }
-
         .result-display { display: none; padding-top: 20px; border-top: 1px solid #e5e7eb; }
         .result-display.visible { display: block; animation: fadeIn 0.3s ease; }
-
         .status-header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; font-weight: 700; font-size: 18px; }
         .status-icon.success { color: #059669; }
         .status-icon.error { color: #dc2626; }
         .status-icon { width: 24px; height: 24px; flex-shrink: 0; }
-
         .info-list { display: flex; flex-direction: column; gap: 16px; font-size: 15px; color: #374151; }
         .info-row span { color: #6b7280; margin-right: 4px; }
         .info-row strong { font-weight: 600; color: #111827; }
         .info-row a { color: #2563eb; word-break: break-all; }
-
         .legal-text { margin-top: 30px; font-size: 14px; color: #4b5563; line-height: 1.6; display: flex; flex-direction: column; gap: 10px; }
         .error-message { color: #dc2626; font-size: 16px; margin-top: 10px; }
 
-        /* --- АДАПТИВНОСТЬ --- */
         @media (max-width: 1024px) { header { padding: 0 20px; } .nav-menu { gap: 15px; } }
         @media (max-width: 768px) {
             .nav-menu, .dropdown-wrapper { display: none; }
@@ -199,6 +153,7 @@
                         <div class="info-row"><span>Ссылка на ресурс:</span> <a href="#" id="resLink" target="_blank"></a></div>
                         <div class="info-row"><span>Название ресурса:</span> <strong id="resName"></strong></div>
                         <div class="info-row"><span>Социальная сеть:</span> <strong id="resSocial"></strong></div>
+                        <div class="info-row"><span>Номер записи:</span> <strong id="resId"></strong></div>
                     </div>
                     <div class="legal-text">
                         <p>Его владелец может размещать информацию о сборе пожертвований на свою деятельность и рекламу по заявкам рекламодателей.</p>
@@ -217,7 +172,6 @@
     </section>
 
     <script>
-        // Меню
         document.addEventListener('DOMContentLoaded', () => {
             const wrapper = document.getElementById('dropdownWrapper');
             const btn = document.getElementById('dropdownBtn');
@@ -227,7 +181,6 @@
             document.addEventListener('click', (e) => { if (!wrapper.contains(e.target)) wrapper.classList.remove('active'); });
         });
 
-        // Поиск
         document.getElementById('checkForm').addEventListener('submit', async function(e) {
             e.preventDefault();
             const inputUrl = document.getElementById('resourceInput').value.trim();
@@ -253,8 +206,14 @@
 
                 for (const line of lines) {
                     const parts = line.split('|');
-                    if (parts.length >= 3 && normalize(parts[0].trim()) === userUrlNorm) {
-                        found = { url: parts[0].trim(), name: parts[1].trim(), social: parts[2].trim() };
+                    // Проверяем, что есть минимум 4 части: ID | URL | Название | Соцсеть
+                    if (parts.length >= 4 && normalize(parts[1].trim()) === userUrlNorm) {
+                        found = { 
+                            id: parts[0].trim(), 
+                            url: parts[1].trim(), 
+                            name: parts[2].trim(), 
+                            social: parts[3].trim() 
+                        };
                         break;
                     }
                 }
@@ -264,6 +223,7 @@
                     document.getElementById('resLink').href = found.url;
                     document.getElementById('resName').textContent = found.name;
                     document.getElementById('resSocial').textContent = found.social;
+                    document.getElementById('resId').textContent = found.id;
                     successBlock.style.display = 'block';
                 } else {
                     document.getElementById('errorText').textContent = 'Данный ресурс не найден в базе Роскомнадзора.';
